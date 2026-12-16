@@ -56,7 +56,6 @@ export default function Investments({ data }: { data: AppData }) {
   const savings = sumBy(by('savings'), name, (e) => e.amount);
   const emis = sumBy(by('emi'), name, (e) => e.amount);
   const lent = sumBy(by('lending'), name, (e) => e.amount);
-  const borrowed = sumBy(by('borrowing'), name, (e) => e.amount);
   const sum = (xs: { value: number }[]) => xs.reduce((s, x) => s + x.value, 0);
 
   return (
@@ -65,7 +64,7 @@ export default function Investments({ data }: { data: AppData }) {
         <Tile label="Total invested" value={money(totalInv)} sub={`${inv.length} contributions`} />
         <Tile label="Saved in chits / deposits" value={money(sum(savings))} />
         <Tile label="Paid on loans (EMIs)" value={money(sum(emis))} />
-        <Tile label="Lent out (recorded)" value={money(sum(lent))} sub={`Borrowed: ${money(sum(borrowed))}`} />
+        <Tile label="Lent out (recorded)" value={money(sum(lent))} />
       </div>
 
       <div className="card">
@@ -89,7 +88,6 @@ export default function Investments({ data }: { data: AppData }) {
         <Ledger title="Savings (chits, deposits)" rows={savings} />
         <Ledger title="EMIs and loan payments" rows={emis} />
         <Ledger title="Money lent, by person" rows={lent} note="Totals of what was recorded as lent. Repayments you receive are recorded as income (Paid back to me)." />
-        <Ledger title="Money borrowed, by person" rows={borrowed} />
       </div>
     </>
   );

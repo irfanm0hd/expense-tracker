@@ -226,6 +226,7 @@ export function parseMonthlySheet(grid: Grid): { entries: Entry[]; balances: Bal
       if (!amount) continue;
       const nature = s.t(r, hc + 2).replace(/['’]/g, '');
       const kind = natureToKind(nature, label);
+      if (kind === 'borrowing') continue; // borrowings are left out, see the old-layout note below
       const remark = s.t(r, hc + 3);
       add(
         {
@@ -263,7 +264,8 @@ export function parseMonthlySheet(grid: Grid): { entries: Entry[]; balances: Bal
     };
     readBlock(/^repeat$/i, classifyFixed, (l) => kindLabel(classifyFixed(l)));
     readBlock(/^investments?$/i, () => 'investment', mapAssetClass);
-    readBlock(/^borrowings?$/i, () => 'borrowing', () => 'Borrowed');
+    // "Borrowings" side blocks are deliberately not imported: in these sheets they mix
+    // money borrowed and money lent, and the owner asked to leave them out.
     readBlock(/^lendings?$/i, () => 'lending', () => 'Lent');
     if (!s.find(/^repeat$/i, 4).length && !s.find(/^investments?$/i, 4).length)
       warnings.push('No fixed-payment or investment block found.');

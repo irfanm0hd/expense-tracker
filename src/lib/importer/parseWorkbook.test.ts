@@ -136,12 +136,12 @@ describe('parseMonthlySheet: old layout', () => {
     expect(res.report.livingTotalComputed).toBe(19717);
   });
 
-  it('reads Repeat / Investment / Borrowings side blocks', () => {
+  it('reads Repeat / Investment side blocks and leaves Borrowings out', () => {
     const pick = (k: string) => res.entries.filter((e) => e.kind === k).map((e) => [e.label, e.amount]);
     expect(pick('savings')).toEqual([['Chit fund', 1000]]);
     expect(pick('emi')).toEqual([['HOME LOAN', 8000]]);
     expect(pick('investment')).toEqual([['Mutual fund', 5000], ['Stock', 7000]]);
-    expect(pick('borrowing')).toEqual([['Friend C', 5000]]);
+    expect(pick('borrowing')).toEqual([]);
     expect(pick('income')).toEqual([['Salary', 50000]]);
   });
 

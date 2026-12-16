@@ -1,7 +1,7 @@
 # Money Tracker
 
 A personal expense and investment tracker that runs entirely in your browser.
-Track day-to-day spending, EMIs, savings, investments, money lent or borrowed,
+Track day-to-day spending, EMIs, savings, investments, money you lend,
 and net worth, and start from the spreadsheet you already keep.
 
 **Your data never leaves your device.** It is stored in the browser's
@@ -16,7 +16,7 @@ another device. No account, no server.
   the biggest items. 3 / 6 / 12 month or all-time views.
 - **Transactions:** add, edit, delete, filter by month, type, category, search.
 - **Investments:** monthly contributions by asset class, totals for chits /
-  savings, EMIs, money lent and borrowed by person.
+  savings, EMIs and money lent by person.
 - **Net worth:** assets (with current value), liabilities and latest bank
   balances.
 - **Excel import** of a free-form monthly workbook (see below), with a preview
@@ -40,8 +40,8 @@ month to month, so it finds values by **label**, not by cell address:
 |---|---|
 | Month | Sheet name: `Aug-2024`, `sep-2024`, `NOVember-2024`, `Sept-2025`, `OCtober 2026` … |
 | Living expenses | Block under an `Expenses` header in column A: group in A, item in B (or C), monthly amount in D, until the `Total…` row |
-| Fixed payments (new layout) | `Reason \| Amount \| Nature \| Remarks` block; Nature = Savings / EMI / Investment / Lending / Borrowing |
-| Fixed payments (old layout) | Side blocks headed `Repeat`, `Investment`, `Borrowings`, `Lendings` |
+| Fixed payments (new layout) | `Reason \| Amount \| Nature \| Remarks` block; Nature = Savings / EMI / Investment / Lending (Borrowing rows are skipped) |
+| Fixed payments (old layout) | Side blocks headed `Repeat`, `Investment`, `Lendings` (`Borrowings` blocks are skipped on purpose) |
 | Income | Any `received salary` cell (spelling-tolerant), the lines above it (reimbursement, bonus, paid back), reconciled with the `total` below |
 | Bank balances | `Account \| Amount \| Date` block |
 | Assets & liabilities | A sheet named `Summary…`: `Investment`, `Borrowings`, `lendings` lists |
