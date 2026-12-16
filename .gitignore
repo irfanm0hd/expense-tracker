@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# Personal data never goes in the repo
+*.xlsx
+*.xls
+*.csv
+private/
+*.local
